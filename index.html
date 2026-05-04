@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sir Humphrey's — Elevated Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">SH</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <span><img src="images/icons/Party-Popper.png">Use code <strong>WELCOME20</strong> for 20% off your first order &nbsp;|&nbsp; Free shipping on orders over $75 &nbsp;|&nbsp; New arrivals every Friday</span>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header id="header">
+    <div class="header-inner">
+      <nav class="nav-left">
+        <a href="#" data-filter="all" class="nav-link active">All</a>
+        <a href="#" data-filter="men" class="nav-link">Men</a>
+        <a href="#" data-filter="women" class="nav-link">Women</a>
+        <a href="#" data-filter="sale" class="nav-link sale-link">Sale <img src="images/icons/Fire.png" alt="Fire" /></a>
+      </nav>
+      <div class="logo">
+        <span class="logo-sir">Sir</span>
+        <span class="logo-h">Humphrey's</span>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" id="searchBtn" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" id="accountBtn" title="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" title="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <!-- SEARCH BAR -->
+    <div class="search-bar" id="searchBar">
+      <input type="text" placeholder="Search for shoes, pants, jackets…" id="searchInput" />
+      <button class="search-close" id="searchClose">✕</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">New Season 2026</div>
+      <h1 class="hero-title">
+        <span>Dress</span>
+        <em>Like</em>
+        <span>Royalty</span>
+      </h1>
+      <p class="hero-sub">Curated collections for the modern wardrobe. Premium quality, street-ready style.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+        <button class="btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Lookbook →</button>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">scroll</div>
+  </section>
+
+  <!-- CATEGORY PILLS -->
+  <section class="category-section">
+    <div class="category-pills">
+      <button class="pill active" data-cat="all">All Items</button>
+      <button class="pill" data-cat="shoes">Shoes</button>
+      <button class="pill" data-cat="pants">Pants</button>
+      <button class="pill" data-cat="tshirts">T-Shirts</button>
+      <button class="pill" data-cat="jackets">Jackets</button>
+      <button class="pill" data-cat="dresses">Dresses</button>
+      <button class="pill" data-cat="accessories">Accessories</button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <h2 class="section-title">Featured Collection</h2>
+      <div class="sort-controls">
+        <select id="sortSelect">
+          <option value="default">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="discount">Biggest Discount</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-outline" id="loadMoreBtn">Load More</button>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-banner">
+    <div class="promo-inner">
+      <div class="promo-text">
+        <div class="promo-tag">Limited Time</div>
+        <h2>Up to 50% Off<br/>Sale Items</h2>
+        <p>Don't miss out. Stocks are limited.</p>
+        <button class="btn-primary" onclick="filterByCategory('sale')">Shop Sale</button>
+      </div>
+      <div class="promo-visual">
+        <div class="promo-circle"></div>
+        <div class="promo-number">50<span>%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="closeCart">✕</button>
+    </div>
+    <div class="coupon-row">
+      <input type="text" placeholder="Promo code (e.g. WELCOME20)" id="couponInput" />
+      <button class="btn-apply" id="applyCoupon">Apply</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <div class="empty-icon"> <img src="images/icons/Shopping-Cart.png" alt="Empty Cart" /></div>
+        <p>Your cart is empty</p>
+        <small>Add some items to get started</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-totals">
+        <div class="total-row"><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+        <div class="total-row discount-row" id="discountRow" style="display:none"><span>Discount</span><span id="discountVal" class="discount-amount">-$0.00</span></div>
+        <div class="total-row"><span>Shipping</span><span id="shippingVal">$9.99</span></div>
+        <div class="total-row grand-total"><span>Total</span><span id="totalVal">$0.00</span></div>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal account-modal">
+      <button class="modal-close" id="closeAccount">✕</button>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="login">Sign In</button>
+        <button class="tab-btn" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- LOGIN TAB -->
+      <div class="tab-panel active" id="loginPanel">
+        <h2>Welcome Back</h2>
+        <p class="tab-sub">Sign in to your Sir Humphrey's account</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary full-width" id="loginBtn">Sign In</button>
+        <p class="form-footer">Don't have an account? <a href="#" class="switch-tab" data-target="register">Create one →</a></p>
+      </div>
+
+      <!-- REGISTER TAB -->
+      <div class="tab-panel" id="registerPanel">
+        <h2>Join the Club</h2>
+        <p class="tab-sub">Get exclusive deals and early access</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="regFirst" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="regLast" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Min. 8 characters" />
+        </div>
+        <div class="form-group checkbox-group">
+          <label><input type="checkbox" id="regNewsletter" checked /> Subscribe to newsletter for 10% off</label>
+        </div>
+        <button class="btn-primary full-width" id="registerBtn">Create Account</button>
+        <p class="form-footer">Already have an account? <a href="#" class="switch-tab" data-target="login">Sign in →</a></p>
+      </div>
+
+      <!-- LOGGED IN STATE -->
+      <div class="tab-panel" id="loggedInPanel">
+        <div class="user-avatar" id="userAvatar"></div>
+        <h2 id="userGreeting">Hello!</h2>
+        <p class="tab-sub">Manage your account and orders</p>
+        <div class="account-menu">
+          <button class="account-menu-item"> <img src="images/icons/Box.png"> My Orders</button>
+          <button class="account-menu-item"> <img src= "images/icons/Wishlist.png">Wishlist</button>
+          <button class="account-menu-item"> <img src="images/icons/Addresses.png"> Addresses</button>
+          <button class="account-menu-item"> <img src="images/icons/Notification.png"> Notifications</button>
+        </div>
+        <button class="btn-outline full-width" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal checkout-modal">
+      <button class="modal-close" id="closeCheckout">✕</button>
+      <div class="checkout-steps">
+        <div class="step active" data-step="1">1 Shipping</div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="2">2 Payment</div>
+        <div class="step-divider"></div>
+        <div class="step" data-step="3">3 Review</div>
+      </div>
+
+      <!-- STEP 1: SHIPPING -->
+      <div class="checkout-panel active" id="checkoutStep1">
+        <h2>Shipping Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="shipFirst" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="shipLast" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="shipEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Address Line 1</label>
+          <input type="text" id="shipAddr1" placeholder="123 Main Street" />
+        </div>
+        <div class="form-group">
+          <label>Address Line 2 (Optional)</label>
+          <input type="text" id="shipAddr2" placeholder="Apt, Suite, etc." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="shipCity" placeholder="New York" />
+          </div>
+          <div class="form-group">
+            <label>ZIP / Postal Code</label>
+            <input type="text" id="shipZip" placeholder="10001" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select id="shipCountry">
+            <option value="US">United States</option>
+            <option value="ZW">Zimbabwe</option>
+            <option value="GB">United Kingdom</option>
+            <option value="CA">Canada</option>
+            <option value="AU">Australia</option>
+            <option value="ZA">South Africa</option>
+            <option value="NG">Nigeria</option>
+            <option value="KE">Kenya</option>
+          </select>
+        </div>
+        <div class="shipping-options">
+          <label class="shipping-option">
+            <input type="radio" name="shipping" value="standard" checked />
+            <span><strong>Standard Shipping</strong> — $9.99 (5–7 days)</span>
+          </label>
+          <label class="shipping-option">
+            <input type="radio" name="shipping" value="express" />
+            <span><strong>Express Shipping</strong> — $24.99 (2–3 days)</span>
+          </label>
+          <label class="shipping-option">
+            <input type="radio" name="shipping" value="overnight" />
+            <span><strong>Overnight</strong> — $49.99 (next day)</span>
+          </label>
+        </div>
+        <button class="btn-primary full-width" id="toPaymentBtn">Continue to Payment →</button>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div class="checkout-panel" id="checkoutStep2">
+        <h2>Payment</h2>
+        <div class="payment-methods">
+          <button class="pay-method active" data-method="card"> <img src="images/icons/Card.png" Card</button>
+          <button class="pay-method" data-method="paypal"><img src="images/icons/PayPal.png"> PayPal</button>
+          <button class="pay-method" data-method="applepay"><img src="images/icons/Apple.png"> Apple Pay</button>
+        </div>
+
+        <div id="cardPayment">
+          <div class="card-visual" id="cardVisual">
+            <div class="card-chip"></div>
+            <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-label">Card Holder</div>
+                <div class="card-name-display" id="cardNameDisplay">YOUR NAME</div>
+              </div>
+              <div>
+                <div class="card-label">Expires</div>
+                <div class="card-exp-display" id="cardExpDisplay">MM/YY</div>
+              </div>
+              <div class="card-brand" id="cardBrand">VISA</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+          </div>
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="John Doe" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cardCvv" placeholder="•••" maxlength="4" />
+            </div>
+          </div>
+          <div class="secure-badge"><img src="images/icons/Lock.png"> 256-bit SSL encrypted. Your payment is secure.</div>
+        </div>
+
+        <div id="paypalPayment" style="display:none">
+          <div class="alt-payment-info">
+            <div class="alt-pay-logo"> <img src="images/icons/PayPal.png"> PayPal</div>
+            <p>You'll be redirected to PayPal to complete your purchase securely.</p>
+            <p class="alt-email">Logged in as: <strong>demo@paypal.com</strong></p>
+          </div>
+        </div>
+
+        <div id="applePayment" style="display:none">
+          <div class="alt-payment-info">
+            <div class="alt-pay-logo apple"> <img src="images/icons/Apple.png"> Apple Pay</div>
+            <p>Use Touch ID or Face ID to complete your purchase instantly.</p>
+          </div>
+        </div>
+
+        <div class="checkout-nav">
+          <button class="btn-ghost" id="backToShipping">← Back</button>
+          <button class="btn-primary" id="toReviewBtn">Review Order →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: REVIEW -->
+      <div class="checkout-panel" id="checkoutStep3">
+        <h2>Review & Confirm</h2>
+        <div class="review-section">
+          <h4>Order Summary</h4>
+          <div id="reviewItems"></div>
+        </div>
+        <div class="review-section">
+          <h4>Shipping To</h4>
+          <div id="reviewShipping" class="review-detail"></div>
+        </div>
+        <div class="review-section">
+          <h4>Payment</h4>
+          <div id="reviewPayment" class="review-detail"></div>
+        </div>
+        <div class="review-totals" id="reviewTotals"></div>
+        <button class="btn-checkout full-width" id="placeOrderBtn"> <img src="images/icons/Shopping-Cart.png"> Place Order</button>
+        <div class="checkout-nav" style="justify-content:center;margin-top:12px">
+          <button class="btn-ghost" id="backToPayment">← Edit Payment</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="checkout-panel" id="checkoutSuccess">
+        <div class="success-animation">
+          <div class="success-circle">✓</div>
+        </div>
+        <h2>Order Placed! 🎉</h2>
+        <p>Thank you for shopping at Sir Humphrey's!</p>
+        <div class="order-confirm-box">
+          <div class="confirm-row"><span>Order #</span><span id="orderNum"></span></div>
+          <div class="confirm-row"><span>Estimated Delivery</span><span id="orderETA"></span></div>
+          <div class="confirm-row"><span>Total Paid</span><span id="orderPaid"></span></div>
+        </div>
+        <p class="confirm-email">A confirmation email has been sent to <strong id="confirmEmail"></strong></p>
+        <button class="btn-primary full-width" id="continueShopping"> <img src="images/icons/Shopping-Cart.png"> Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal product-modal">
+      <button class="modal-close" id="closeProduct">✕</button>
+      <div class="product-detail-inner" id="productDetailInner"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Sir Humphrey's</div>
+        <p>Elevated streetwear for the modern individual. Quality you can feel, style you can see.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">TikTok</a>
+          <a href="#" class="social-link">Pinterest</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#">New Arrivals</a>
+        <a href="#">Sale</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Accessories</a>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sir Humphrey's. All rights reserved.</p>
+      <div class="payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">AMEX</span>
+        <span class="pay-icon">PayPal</span>
+        <span class="pay-icon">Apple Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
